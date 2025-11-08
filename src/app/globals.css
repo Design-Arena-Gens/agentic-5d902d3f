@@ -1,0 +1,369 @@
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  color: var(--foreground);
+  background: radial-gradient(circle at 20% 20%, #1a2036, #05060d);
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+}
+
+.main-layout {
+  min-height: 100vh;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.selection-screen {
+  width: min(1100px, 100%);
+  background: rgba(9, 13, 24, 0.85);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(96, 112, 255, 0.25);
+  border-radius: 24px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  color: #f7f9ff;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.selection-screen header h1 {
+  font-size: 2.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.selection-screen header p {
+  max-width: 760px;
+  color: rgba(229, 236, 255, 0.82);
+  line-height: 1.6;
+}
+
+.selection-status {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.selection-slot {
+  padding: 18px 22px;
+  background: rgba(20, 26, 45, 0.8);
+  border-radius: 16px;
+  border: 1px solid rgba(92, 106, 220, 0.24);
+}
+
+.slot-label {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(165, 181, 255, 0.6);
+  margin-bottom: 6px;
+}
+
+.slot-value {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.fighters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.fighter-card {
+  background: rgba(17, 22, 39, 0.92);
+  border-radius: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fighter-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(16, 19, 35, 0.6);
+}
+
+.fighter-header {
+  padding: 16px;
+  border-radius: 14px;
+  color: #101014;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fighter-name {
+  font-weight: 700;
+  font-size: 1.45rem;
+  text-transform: uppercase;
+}
+
+.fighter-title {
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.fighter-description {
+  color: rgba(214, 223, 255, 0.82);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.fighter-technique {
+  background: rgba(24, 32, 52, 0.85);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid rgba(96, 112, 255, 0.18);
+}
+
+.fighter-technique h4 {
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.fighter-technique p {
+  color: rgba(209, 221, 255, 0.75);
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.fighter-technique ul {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(197, 210, 255, 0.7);
+}
+
+.fighter-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.select-button,
+.start-button,
+.victory-actions button,
+.back-button {
+  cursor: pointer;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.select-button {
+  flex: 1;
+  background: rgba(68, 78, 130, 0.6);
+  color: #e8edff;
+}
+
+.select-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(33, 42, 78, 0.45);
+}
+
+.select-button.selected {
+  background: rgba(255, 255, 255, 0.92);
+  color: #101420;
+  box-shadow: 0 16px 30px rgba(255, 255, 255, 0.25);
+}
+
+.start-button {
+  align-self: center;
+  background: linear-gradient(120deg, #5061ff, #8f39ff);
+  color: #f4f6ff;
+  padding: 14px 32px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  box-shadow: 0 18px 55px rgba(90, 77, 255, 0.45);
+}
+
+.start-button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.arena {
+  position: relative;
+  width: min(1100px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.game-canvas-wrapper {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(99, 117, 255, 0.24);
+  box-shadow: 0 30px 70px rgba(6, 10, 26, 0.7);
+}
+
+.game-canvas {
+  display: block;
+  width: min(960px, 100vw - 80px);
+  height: auto;
+  background: #05060d;
+}
+
+.controls-overlay {
+  position: absolute;
+  inset: auto 24px 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  background: rgba(6, 9, 18, 0.68);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: rgba(225, 233, 255, 0.85);
+}
+
+.controls-overlay h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  margin-bottom: 4px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.controls-overlay p {
+  margin: 0;
+}
+
+.back-button {
+  align-self: flex-start;
+  background: rgba(27, 38, 62, 0.8);
+  color: rgba(235, 240, 255, 0.85);
+}
+
+.back-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(18, 26, 46, 0.6);
+}
+
+.victory-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 6, 14, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.victory-card {
+  background: rgba(18, 26, 46, 0.95);
+  border-radius: 20px;
+  padding: 28px 34px;
+  text-align: center;
+  border: 1px solid rgba(100, 120, 255, 0.35);
+  box-shadow: 0 26px 60px rgba(10, 14, 26, 0.65);
+  color: #f0f4ff;
+  min-width: 320px;
+}
+
+.victory-card h2 {
+  font-size: 1.7rem;
+  margin-bottom: 10px;
+}
+
+.victory-card p {
+  margin-bottom: 22px;
+  color: rgba(215, 225, 255, 0.8);
+}
+
+.victory-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.victory-actions button {
+  background: rgba(98, 113, 255, 0.88);
+  color: #0a0d1d;
+}
+
+.victory-actions button:nth-child(2) {
+  background: rgba(255, 255, 255, 0.9);
+  color: #15182c;
+}
+
+.victory-actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px rgba(98, 113, 255, 0.45);
+}
+
+@media (max-width: 960px) {
+  .main-layout {
+    padding: 20px;
+  }
+
+  .selection-screen {
+    padding: 28px 22px;
+  }
+
+  .fighters-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  .controls-overlay {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
